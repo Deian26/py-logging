@@ -1,7 +1,8 @@
 """Logger API."""
 
-from typing import Any, TextIO, Optional
-from datetime import datetime, timezone
+from typing import Any, Optional
+from io import TextIOBase
+from datetime import datetime, tzinfo
 
 from .logging_levels import LogLevel
 from .time_provision.itime_provider import ITimeProvider
@@ -14,22 +15,22 @@ class Logger:
     _LOG_FOOTER: str = "### END OF LOG @ {ts} ###\n"
 
     # dynamic attributes
-    _fp:TextIO
+    _fp:TextIOBase
 
-    def __init__(self, fp: TextIO, tz:timezone, time_provider:ITimeProvider):
+    def __init__(self, fp: TextIOBase, time_provider:ITimeProvider, tz:Optional[tzinfo] = datetime.now().astimezone().tzinfo):
         """
         Args:
             fp: text read/write handle; this is where data will be logged.
                 This must be an already opened text stream.
-            tz: timezone used to log the date and time
             time_provider: the provider for the relative timestamps from each logged event
+            tz: timezone used to log the date and time
         
         Raises:
             TypeError if the provided arguments are not of the correct type
             RuntimeError if the text stream could not be written to
         """
-        if not isinstance(fp, TextIO):
-            raise TypeError(f"'fp' must be a valid text stream (TextIO), not '{type(fp)}' !")
+        if not isinstance(fp, TextIOBase):
+            raise TypeError(f"'fp' must be a valid text stream (TextIOBase), not '{type(fp)}' !")
         
         self._fp = fp
         self._tz = tz
@@ -53,7 +54,7 @@ class Logger:
             raise RuntimeError("The text stream has been closed, the log footer could not be written!")   
 
         # write log footer
-        self._fp.write(self._LOG_FOOTER)
+        self._fp.write(self._LOG_FOOTER.format(ts = datetime.now()))
         self._fp.close()
 
     def log(self, data:Any, level:LogLevel):
