@@ -18,7 +18,9 @@ package "py_logging.time_provision.providers.timer_time_provider" as py_logging.
 }
 py_logging --> py_logging.logger
 py_logging --> py_logging.logging_levels
+py_logging --> py_logging.time_provision
 py_logging.logger --> py_logging.logging_levels
 py_logging.logger --> py_logging.time_provision.itime_provider
+py_logging.logger --> py_logging.time_provision.providers.timer_time_provider
 py_logging.time_provision --> py_logging.time_provision.itime_provider
 @enduml

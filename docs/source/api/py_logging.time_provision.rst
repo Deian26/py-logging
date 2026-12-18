@@ -1,6 +1,14 @@
 py\_logging.time\_provision package
 ===================================
 
+Subpackages
+-----------
+
+.. toctree::
+   :maxdepth: 4
+
+   py_logging.time_provision.providers
+
 Submodules
 ----------
 
