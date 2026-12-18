@@ -1,11 +1,13 @@
 """Logger API."""
 
-from typing import Any, Optional
+import sys
+from typing import Any, Optional, TextIO
 from io import TextIOBase
 from datetime import datetime, tzinfo
 
 from .logging_levels import LogLevel
 from .time_provision.itime_provider import ITimeProvider
+from .time_provision.providers.timer_time_provider import TimerTimeProvider
 
 
 class Logger:
@@ -15,14 +17,19 @@ class Logger:
     _LOG_FOOTER: str = "### END OF LOG @ {ts} ###\n"
 
     # dynamic attributes
-    _fp:TextIOBase
+    _fp:TextIO
 
-    def __init__(self, fp: TextIOBase, time_provider:ITimeProvider, tz:Optional[tzinfo] = datetime.now().astimezone().tzinfo):
+    def __init__(self, 
+                 fp: TextIO = sys.stdout, 
+                 time_provider:ITimeProvider = TimerTimeProvider(), 
+                 tz:Optional[tzinfo] = datetime.now().astimezone().tzinfo):
         """
         Args:
-            fp: text read/write handle; this is where data will be logged.
-                This must be an already opened text stream.
-            time_provider: the provider for the relative timestamps from each logged event
+            fp: text read/write handle; this is where data will be logged;
+                this must be an already opened text stream;
+                defaults to the current console
+            time_provider: the provider for the relative timestamps from each logged event;
+                           defaults to the TimerTimeProvider
             tz: timezone used to log the date and time
         
         Raises:

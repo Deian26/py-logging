@@ -19,9 +19,9 @@ class "Logger" as py_logging.logger.Logger {
   _LOG_HEADER : str
   _fp : TextIO
   _time_provider
-  _tz : timezone
+  _tz : Optional[tzinfo]
   __del__()
-  __init__(fp: TextIO, tz: timezone, time_provider: ITimeProvider)
+  __init__(fp: TextIO, time_provider: ITimeProvider, tz: Optional[tzinfo])
   log(data: Any, level: LogLevel)
   log_dbg(data: Any)
   log_error(data: Any)

@@ -5,7 +5,7 @@ from ..itime_provider import ITimeProvider
 
 
 class TimerTimeProvider(ITimeProvider):
-    """Implements a basic, OS-based timer that provides time."""
+    """Implements a basic, OS-based timer."""
 
     def __init__(self) -> None:
         """
