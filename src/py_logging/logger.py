@@ -84,9 +84,14 @@ class Logger:
         self._fp.write(str(msg))
 
     #region convenience-methods
+    def log_info(self, data:Any):
+        """Logs an informational message."""
+        return self.log(data = data, #NOTE: Return in case 'log' will change its signature and return a value in the future
+                        level = LogLevel.INFO)
+
     def log_warning(self, data:Any):
         """Logs a warning."""
-        return self.log(data = data, #NOTE: Return in case 'log' will change its signature and return a value in the future
+        return self.log(data = data,
                         level = LogLevel.WARNING)
         
     def log_error(self, data:Any):
