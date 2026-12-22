@@ -26,6 +26,7 @@ class "Logger" as py_logging.logger.Logger {
   log_dbg(data: Any)
   log_error(data: Any)
   log_fatal(data: Any)
+  log_info(data: Any)
   log_warning(data: Any)
 }
 class "OsTimeProvider" as py_logging.time_provision.providers.os_time_provider.OsTimeProvider {
